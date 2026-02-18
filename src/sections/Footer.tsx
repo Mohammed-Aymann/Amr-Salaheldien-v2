@@ -49,7 +49,9 @@ const Footer = () => {
                 Amr <span className="text-[#d4a853]">Salaheldien</span>
               </h3>
               <p className="text-gray-400 text-sm leading-relaxed mb-6">
-                Elite fitness coaching that transforms bodies and minds. A premium, luxury experience for serious athletes.
+                NASM Certified Personal Trainer 
+                <br />
+                Elite fitness coaching that transforms bodies and minds.
               </p>
               <div className="flex gap-3">
                 <a
