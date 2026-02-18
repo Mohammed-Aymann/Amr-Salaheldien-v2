@@ -14,7 +14,7 @@ const faqs = [
   },
   {
     question: 'Is online coaching enough to achieve my goals?',
-    answer: `+10,000 clients from around the universe achieved their goals by signing up for my plans and following my instructions. If they all did, you can do it too.
+    answer: `+50 clients from around the universe achieved their goals by signing up for my plans and following my instructions. If they all did, you can do it too.
 
 In simpler words: Yes, it's enough.`,
   },

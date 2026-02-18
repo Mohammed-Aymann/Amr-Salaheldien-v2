@@ -35,7 +35,7 @@ const Contact = () => {
     { icon: Instagram, label: 'Instagram', value: '@amr.salaheldien', href: 'https://www.instagram.com/amr.salaheldien' },
     { icon: MessageCircle, label: 'WhatsApp', value: '+20 100 123 0782', href: 'https://wa.me/201001230782' },
     { icon: Facebook, label: 'Facebook', value: 'Amr Salaheldien', href: 'https://www.facebook.com/share/1CCm6XFd52/' },
-    { icon: Mail, label: 'Email', value: 'amr@salaheldien.com', href: 'mailto:amr@salaheldien.com' },
+    { icon: Mail, label: 'Email', value: 'Amr.m.97@gmail.com', href: 'mailto:amr@salaheldien.com' },
   ];
 
   return (

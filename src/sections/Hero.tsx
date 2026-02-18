@@ -74,7 +74,9 @@ const Hero = () => {
                   transition={{ duration: 0.5, delay: 0.3 }}
                   className="text-white text-xl font-medium mb-10"
                 >
-                  And get in your ultimate shape
+                  Respect the <span className="text-[#d4a853]">Journey</span> — Join the Respectors
+                  <br />
+                  And get in ultimate shape
                 </motion.p>
 
                 {/* Stats - Updated */}

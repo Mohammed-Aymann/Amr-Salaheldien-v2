@@ -33,7 +33,7 @@ const Footer = () => {
     { label: 'Meet Your Coach', href: '#about' },
     { label: 'Plans', href: '#plans' },
     { label: 'Transformations', href: '#transformations' },
-    { label: 'Videos', href: '#videos' },
+    
     { label: 'Refund Policy', href: '#' },
     { label: 'Terms & Conditions', href: '#' },
   ];

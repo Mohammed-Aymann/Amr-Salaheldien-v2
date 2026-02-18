@@ -28,6 +28,14 @@ const transformations = [
     // ضع صورة after هنا
     afterImage: '/assets/transformations/after3.jpeg',
   },
+  {
+    id: 4,
+    name: 'حسام خالد',
+    // ضع صورة before هنا
+    beforeImage: '/assets/transformations/before4.jpeg',
+    // ضع صورة after هنا
+    afterImage: '/assets/transformations/after4.jpeg',
+  },
   // أضف تحولات جديدة هنا
   // {
   //   id: 3,

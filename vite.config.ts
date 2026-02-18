@@ -4,7 +4,7 @@ import { defineConfig } from "vite"
 import { inspectAttr } from 'kimi-plugin-inspect-react'
 
 export default defineConfig({
-  base: '/', // 🔹 مهم جدًا لـ Netlify
+  base: './', // 🔹 مهم جدًا لـ Netlify
   plugins: [inspectAttr(), react()],
   resolve: {
     alias: {

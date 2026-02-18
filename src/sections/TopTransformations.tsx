@@ -2,9 +2,10 @@ import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 
 const transformations = [
-  { id: 1, name: 'Hassan Mostafa', image: '/assets/transformations/after2.jpeg' },
+  { id: 1, name: 'Hassan gamal', image: '/assets/transformations/after2.jpeg' },
   { id: 2, name: 'Abdelrahman Ramadan', image: '/assets/transformations/After1.jpg' },
-  { id: 3, name: 'Mostafa Khaled', image: '/assets/transformations/after3.jpeg' },
+  { id: 3, name: 'Mostafa Abdo', image: '/assets/transformations/after3.jpeg' },
+  { id: 4, name: 'Hossam khaled', image: '/assets/transformations/after4.jpeg' },
 ];
 
 const TopTransformations = () => {

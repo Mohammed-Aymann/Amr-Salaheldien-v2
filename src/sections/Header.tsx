@@ -18,8 +18,7 @@ const Header = () => {
     { label: 'Home', href: '#home' },
     { label: 'Transformations', href: '#transformations' },
     { label: 'Plans', href: '#plans' },
-    { label: 'Videos', href: '#videos' },
-    { label: 'Calculator', href: '#calculator' },
+    
     { label: 'Meet Your Coach', href: '#about' },
     { label: 'Contact Us', href: '#contact' },
   ];
