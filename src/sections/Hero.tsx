@@ -140,7 +140,7 @@ const Hero = () => {
               >
                 <div className="relative aspect-[3/4] w-64 sm:w-80 md:w-96 lg:w-[400px] mx-auto">
   <img
-    src="/public/assets/images/coach-3.jpeg"
+    src="/assets/images/coach-3.jpeg"
     alt="Amr Salaheldien"
     className="w-full h-full object-cover object-top rounded-sm"
   />
