@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Instagram, MessageCircle, Facebook, Send } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 const Footer = () => {
+  const { t } = useLanguage();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -30,12 +32,12 @@ const Footer = () => {
   };
 
   const quickLinks = [
-    { label: 'Meet Your Coach', href: '#about' },
-    { label: 'Plans', href: '#plans' },
-    { label: 'Transformations', href: '#transformations' },
+    { label: t('footer.link.coach'), href: '#about' },
+    { label: t('footer.link.plans'), href: '#plans' },
+    { label: t('footer.link.transforms'), href: '#transformations' },
     
-    { label: 'Refund Policy', href: '#' },
-    { label: 'Terms & Conditions', href: '#' },
+    { label: t('footer.link.refund'), href: '#' },
+    { label: t('footer.link.terms'), href: '#' },
   ];
 
   return (
@@ -49,9 +51,9 @@ const Footer = () => {
                 Amr <span className="text-[#d4a853]">Salaheldien</span>
               </h3>
               <p className="text-gray-400 text-sm leading-relaxed mb-6">
-                NASM Certified Personal Trainer 
+                {t('footer.brand_desc')}
                 <br />
-                Elite fitness coaching that transforms bodies and minds.
+                {t('footer.brand_desc2')}
               </p>
               <div className="flex gap-3">
                 <a
@@ -93,7 +95,7 @@ const Footer = () => {
 
             {/* Quick Links */}
             <div>
-              <h4 className="text-white font-bold mb-4">Quick Links</h4>
+              <h4 className="text-white font-bold mb-4">{t('footer.quick_links')}</h4>
               <ul className="space-y-3">
                 {quickLinks.map((link) => (
                   <li key={link.label}>
@@ -110,14 +112,14 @@ const Footer = () => {
 
             {/* Contact Form */}
             <div>
-              <h4 className="text-white font-bold mb-4">Contact Us</h4>
+              <h4 className="text-white font-bold mb-4">{t('footer.contact_us')}</h4>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <input
                   type="text"
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
-                  placeholder="Your Name"
+                  placeholder={t('footer.your_name')}
                   required
                   className="w-full px-4 py-3 bg-[#141414] border border-gray-800 rounded-sm text-white text-sm placeholder-gray-500 focus:border-[#d4a853]/50 focus:outline-none transition-colors"
                 />
@@ -126,7 +128,7 @@ const Footer = () => {
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder="Your Email"
+                  placeholder={t('footer.your_email')}
                   required
                   className="w-full px-4 py-3 bg-[#141414] border border-gray-800 rounded-sm text-white text-sm placeholder-gray-500 focus:border-[#d4a853]/50 focus:outline-none transition-colors"
                 />
@@ -134,7 +136,7 @@ const Footer = () => {
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
-                  placeholder="Your Message"
+                  placeholder={t('footer.your_message')}
                   rows={3}
                   required
                   className="w-full px-4 py-3 bg-[#141414] border border-gray-800 rounded-sm text-white text-sm placeholder-gray-500 focus:border-[#d4a853]/50 focus:outline-none transition-colors resize-none"
@@ -144,7 +146,7 @@ const Footer = () => {
                   className="w-full py-3 bg-[#d4a853] text-black font-bold text-sm rounded-sm hover:bg-[#e8c87a] transition-colors flex items-center justify-center gap-2"
                 >
                   <Send className="w-4 h-4" />
-                  Send via WhatsApp
+                  {t('footer.send_whatsapp')}
                 </button>
               </form>
             </div>
@@ -153,7 +155,7 @@ const Footer = () => {
           {/* Copyright */}
           <div className="pt-8 border-t border-gray-800 text-center">
             <p className="text-gray-500 text-sm">
-              Copyright © {new Date().getFullYear()}. All rights reserved.
+              {t('footer.copyright')} © {new Date().getFullYear()}. {t('footer.rights')}
             </p>
           </div>
         </div>

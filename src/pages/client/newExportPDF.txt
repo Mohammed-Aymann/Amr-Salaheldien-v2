@@ -1,0 +1,649 @@
+  const exportPDF = async () => {
+    let bgImageSrc = `${window.location.origin}/assets/images/coach-4.jpeg`;
+    try {
+      const response = await fetch(bgImageSrc);
+      const blob = await response.blob();
+      bgImageSrc = await new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result as string);
+        reader.readAsDataURL(blob);
+      });
+    } catch (e) {
+      console.error("Failed to load bg image", e);
+    }
+
+    const allVideoUrls = new Set<string>();
+    Object.values(workoutPlan).forEach(exercises => {
+      exercises.forEach(ex => { if (ex.video_url) allVideoUrls.add(ex.video_url); });
+    });
+
+    const imageMap: Record<string, string> = {};
+    await Promise.all(
+      Array.from(allVideoUrls).map(async (url) => {
+        try {
+          const res = await fetch(url);
+          const blob = await res.blob();
+          const dataUrl = await new Promise<string>((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onloadend = () => resolve(reader.result as string);
+            reader.onerror = reject;
+            reader.readAsDataURL(blob);
+          });
+          imageMap[url] = dataUrl;
+        } catch (e) {
+          console.error("Failed to preload exercise image", url, e);
+        }
+      })
+    );
+
+    const resolveImg = (url?: string) => (url ? (imageMap[url] || "") : "");
+
+    const clientName = profile?.full_name || user?.email?.split('@')[0] || "Client"
+
+    const today = new Date().toLocaleDateString('en-US', { 
+      year: 'numeric', month: 'long', day: 'numeric' 
+    })
+
+    // Build cover page day overview
+    let dayOverviewHTML = ''
+    let dayCounter = 1
+    daysOfWeek.forEach((day) => {
+      const dayExercises = workoutPlan[day] || []
+      const isRest = dayExercises.length === 0
+      const muscles = isRest ? 'Rest' : [...new Set(dayExercises.map(e => e.muscle || 'Full Body'))].join(' / ')
+      dayOverviewHTML += `
+        <div class="overview-row">
+          <div class="ov-left">
+            <div class="ov-day">DAY ${String(dayCounter).padStart(2, '0')}</div>
+            <div class="ov-name">${day}</div>
+          </div>
+          <div class="ov-right ${isRest ? 'ov-rest' : ''}">${isRest ? 'REST DAY' : muscles}</div>
+        </div>
+      `
+      dayCounter++
+    })
+
+    // Build workout day pages
+    let daysHTML = ''
+    let dayNum = 1
+    daysOfWeek.forEach((day) => {
+      const dayExercises = workoutPlan[day] || []
+
+      if (dayExercises.length === 0) {
+        daysHTML += `
+          <div class="day-page">
+            <div class="day-page-bg"><img src="${bgImageSrc}" alt="" /></div>
+            <div class="day-header">
+              <div class="day-info-left">
+                <div class="day-subtitle">DAY ${String(dayNum).padStart(2, '0')}</div>
+                <div class="day-title">${day}</div>
+              </div>
+              <div class="day-info-right">
+                <div class="day-meta">STATUS</div>
+                <div class="day-meta-value" style="color:#d4a853;">REST DAY</div>
+              </div>
+            </div>
+            
+            <div class="rest-hero">
+              <div class="rest-icon">🧘‍♂️</div>
+              <h2 class="rest-heading">RECOVER & REBUILD</h2>
+              <p class="rest-text">Your muscles grow when you rest. Stay hydrated, eat well, and prepare your body and mind for the next session.</p>
+              <div class="rest-quote">"النجاح مش بس في التمرين، النجاح في الالتزام."</div>
+            </div>
+            
+            <div class="page-footer">
+              <div class="footer-brand">COACH AMR SALAHELDIEN</div>
+              <div class="footer-motto">احترم الرحلة</div>
+            </div>
+          </div>
+        `
+      } else {
+        let exercisesHTML = ''
+        dayExercises.forEach((ex, index) => {
+          const resolvedImg = resolveImg(ex.video_url);
+          const videoHtml = resolvedImg 
+            ? `<div class="ex-media"><img src="${resolvedImg}" alt="${ex.name}" /></div>` 
+            : '<div class="ex-media placeholder-media"></div>'
+            
+          const notesHtml = ex.notes 
+            ? `<div class="ex-notes"><span class="note-icon">✦</span> ${ex.notes}</div>` 
+            : ''
+
+          exercisesHTML += `
+            <div class="ex-card">
+              <div class="ex-header">
+                <div class="ex-index">${String(index + 1).padStart(2, '0')}</div>
+                <div class="ex-title">
+                  <h2>${ex.name}</h2>
+                  <p>${ex.muscle || 'Full Body'} <span class="dot">•</span> ${ex.sets} SETS <span class="dot">•</span> ${ex.reps} REPS ${ex.rest ? `<span class="dot">•</span> ${ex.rest} REST` : ''}</p>
+                </div>
+              </div>
+              <div class="ex-body">
+                ${videoHtml}
+                <div class="ex-content">
+                  ${notesHtml}
+                </div>
+              </div>
+            </div>
+          `
+        })
+
+        const dayMuscles = [...new Set(dayExercises.map(e => e.muscle || 'Full Body'))].join(' • ')
+        
+        daysHTML += `
+          <div class="day-page">
+            <div class="day-page-bg"><img src="${bgImageSrc}" alt="" /></div>
+            <div class="day-header">
+              <div class="day-info-left">
+                <div class="day-subtitle">DAY ${String(dayNum).padStart(2, '0')}</div>
+                <div class="day-title">${day}</div>
+              </div>
+              <div class="day-info-right">
+                <div class="day-meta">FOCUS</div>
+                <div class="day-meta-value">${dayMuscles}</div>
+                <div style="margin-top: 16px;">
+                  <div class="day-meta">EXERCISES</div>
+                  <div class="day-meta-value">${dayExercises.length}</div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="exercises-list">
+              ${exercisesHTML}
+            </div>
+            
+            <div class="page-footer">
+              <div class="footer-brand">COACH AMR SALAHELDIEN</div>
+              <div class="footer-motto">احترم الرحلة</div>
+            </div>
+          </div>
+        `
+      }
+      dayNum++
+    })
+
+    const printHTML = \`
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Workout Plan — \${clientName}</title>
+  <base href="\${window.location.origin}/" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #050505;
+      color: #ffffff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ========= COVER PAGE ========= */
+    .cover-page {
+      min-height: 100vh;
+      padding: 60px 40px;
+      background: #050505;
+      position: relative;
+      page-break-after: always;
+      overflow: hidden;
+    }
+    
+    .cover-bg {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(circle at 100% 0%, rgba(212,168,83,0.12) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      height: 100%;
+      min-height: calc(100vh - 120px);
+      position: relative;
+      z-index: 1;
+    }
+
+    .cover-left {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .cover-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .cover-hero-img {
+      width: 100%;
+      max-width: 450px;
+      height: auto;
+      border-radius: 20px;
+      object-fit: cover;
+      box-shadow: 0 0 40px rgba(212,168,83,0.15);
+      border: 1px solid rgba(212,168,83,0.25);
+      filter: contrast(1.1) brightness(0.9);
+    }
+
+    .cover-brand-top {
+      font-size: 13px;
+      font-weight: 800;
+      color: #d4a853;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      margin-bottom: auto;
+    }
+
+    .cover-title-group {
+      margin-top: auto;
+      margin-bottom: 60px;
+    }
+    
+    .cover-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 80px;
+      font-weight: 700;
+      line-height: 0.85;
+      text-transform: uppercase;
+      letter-spacing: -3px;
+      margin-bottom: 24px;
+      color: #fff;
+    }
+    .cover-title span { color: #d4a853; }
+    
+    .cover-client {
+      font-size: 20px;
+      color: #aaa;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+    .cover-client strong {
+      font-weight: 800;
+      color: #fff;
+    }
+    .cover-date {
+      font-size: 14px;
+      color: #888;
+      margin-top: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .cover-overview {
+      width: 100%;
+      max-width: 500px;
+      border-top: 1px solid #222;
+      padding-top: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: auto;
+    }
+    
+    .overview-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px dashed #1a1a1a;
+      padding-bottom: 16px;
+    }
+    .ov-left { display: flex; gap: 20px; align-items: baseline; }
+    .ov-day { font-size: 11px; color: #d4a853; font-weight: 800; width: 50px; text-transform: uppercase; letter-spacing: 1px; }
+    .ov-name { font-size: 15px; color: #fff; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+    .ov-right { font-size: 13px; color: #888; text-transform: uppercase; font-weight: 600; letter-spacing: 1px; }
+    .ov-rest { opacity: 0.5; }
+
+    .cover-bottom {
+      font-size: 10px;
+      color: #555;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #1a1a1a;
+      padding-top: 24px;
+      margin-top: 60px;
+    }
+    .cover-bottom .golden { color: #d4a853; font-weight: 800; }
+
+    /* ========= DAY PAGES ========= */
+    .day-page {
+      min-height: 100vh;
+      padding: 60px;
+      background: #050505;
+      page-break-after: always;
+      display: block;
+      position: relative;
+    }
+    .day-page:last-child {
+      page-break-after: auto;
+    }
+
+    .day-page-bg {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .day-page-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      opacity: 0.1;
+      filter: grayscale(30%);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .day-page-bg::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(to bottom, rgba(5,5,5,0.3) 0%, rgba(5,5,5,0.9) 85%);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .day-page > *:not(.day-page-bg) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .day-header {
+      margin-bottom: 40px;
+      border-bottom: 1px solid #1a1a1a;
+      padding-bottom: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .day-info-left {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .day-subtitle {
+      font-size: 13px;
+      font-weight: 700;
+      color: #d4a853;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .day-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: -1.5px;
+      color: #fff;
+    }
+    .day-info-right {
+      text-align: right;
+    }
+    .day-meta {
+      font-size: 10px;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+    .day-meta-value {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Exercises */
+    .exercises-list {
+      display: block;
+      min-height: 400px;
+    }
+
+    .ex-card {
+      background: #050505;
+      border-top: 1px solid #1a1a1a;
+      padding: 32px 0 0 0;
+      margin-bottom: 32px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    
+    .ex-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .ex-index {
+      font-size: 24px;
+      font-weight: 900;
+      color: #d4a853;
+      font-family: 'Space Grotesk', sans-serif;
+      line-height: 1;
+    }
+    .ex-title h2 {
+      font-size: 20px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.5px;
+      color: #fff;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+    .ex-title p {
+      font-size: 11px;
+      color: #888;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .dot {
+      color: #333;
+      margin: 0 8px;
+    }
+
+    .ex-body {
+      display: flex;
+      gap: 32px;
+    }
+    .ex-media {
+      width: 160px;
+      height: 160px;
+      background: #111;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid #1a1a1a;
+    }
+    .ex-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.05) brightness(0.9);
+    }
+    .placeholder-media {
+      border: 1px dashed #222;
+      background: #0a0a0a;
+    }
+
+    .ex-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .ex-notes {
+      font-size: 12px;
+      color: #aaa;
+      background: #111;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      border-left: 2px solid #d4a853;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      line-height: 1.5;
+    }
+    .note-icon {
+      color: #d4a853;
+      font-size: 14px;
+      line-height: 1.2;
+    }
+
+    /* Rest Day */
+    .rest-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px;
+      min-height: 50vh;
+    }
+    .rest-icon { font-size: 64px; margin-bottom: 24px; }
+    .rest-heading {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 16px;
+      letter-spacing: -1px;
+    }
+    .rest-text {
+      font-size: 15px;
+      color: #888;
+      max-width: 400px;
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+    .rest-quote {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #d4a853;
+      direction: rtl;
+      padding: 16px 24px;
+      background: rgba(212,168,83,0.05);
+      border: 1px solid rgba(212,168,83,0.1);
+      border-radius: 12px;
+    }
+
+    /* Page Footer */
+    .page-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 24px;
+      border-top: 1px solid #1a1a1a;
+      margin-top: 60px;
+    }
+    .footer-brand {
+      font-size: 10px;
+      font-weight: 800;
+      color: #555;
+      letter-spacing: 2px;
+    }
+    .footer-motto {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      color: #d4a853;
+    }
+
+    /* Print */
+    @media print {
+      @page { size: A4; margin: 0; }
+      body { padding: 0; background: #050505 !important; }
+      .cover-page, .day-page { min-height: 100vh; padding: 15mm; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== COVER PAGE ===== -->
+  <div class="cover-page">
+    <div class="cover-bg"><img src="${bgImageSrc}" alt="" /></div>
+    <div class="cover-grid">
+      <div class="cover-left">
+        <div class="cover-brand-top">Coach Amr Salaheldien</div>
+        
+        <div class="cover-title-group">
+          <h1 class="cover-title">WORK<span>OUT</span><br/>PLAN</h1>
+          <div class="cover-client">PREPARED FOR <strong>\${clientName}</strong></div>
+          <div class="cover-date">\${today}</div>
+        </div>
+        
+        <div class="cover-overview">
+          \${dayOverviewHTML}
+        </div>
+        
+        <div class="cover-bottom">
+          <div>© \${new Date().getFullYear()} <span class="golden">COACH AMR</span></div>
+          <div>EST. 2026</div>
+        </div>
+      </div>
+      <div class="cover-right">
+        <img src="assets/images/hero-portrait.jpg" alt="Coach Amr" class="cover-hero-img" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DAY PAGES ===== -->
+  \${daysHTML}
+
+  <script>
+    window.onload = function() {
+      var images = document.querySelectorAll('img');
+      var loaded = 0;
+      var total = images.length;
+      if (total === 0) { window.print(); return; }
+      function checkAllLoaded() {
+        loaded++;
+        if (loaded >= total) {
+          setTimeout(function() { window.print(); }, 300);
+        }
+      }
+      images.forEach(function(img) {
+        if (!img.complete) {
+          allDone = false;
+        } else if (img.naturalWidth === 0) {
+          img.style.display = 'none';
+        }
+        if (img.complete) {
+          checkAllLoaded();
+        } else {
+          img.onload = checkAllLoaded;
+          img.onerror = checkAllLoaded;
+        }
+      });
+      setTimeout(function() { window.print(); }, 5000);
+    }
+  </script>
+</body>
+</html>
+    \`
+
+    const printWindow = window.open('', '_blank')
+    if (printWindow) {
+      printWindow.document.write(printHTML)
+      printWindow.document.close()
+    } else {
+      toast.error("Please allow popups to print your plan.")
+    }
+  }

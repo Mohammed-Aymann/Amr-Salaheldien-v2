@@ -1,7 +1,24 @@
-import { motion } from 'framer-motion';
-import { Instagram, MessageCircle, Facebook } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Instagram, MessageCircle, Facebook, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 const Hero = () => {
+  const { t, language } = useLanguage();
+  const isRtl = language === 'ar';
+  const [wordIndex, setWordIndex] = useState(0);
+
+  const dynamicWords = isRtl 
+    ? ['جسمك', 'حياتك', 'صحتك', 'قوتك'] 
+    : ['body', 'life', 'health', 'strength'];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setWordIndex((prev) => (prev + 1) % dynamicWords.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, [dynamicWords.length]);
+  
   const socialLinks = [
     { icon: Instagram, href: 'https://www.instagram.com/amr.salaheldien', label: 'Instagram' },
     { icon: MessageCircle, href: 'https://wa.me/201001230782', label: 'WhatsApp' },
@@ -9,153 +26,169 @@ const Hero = () => {
   ];
 
   return (
-    <section id="home" className="relative min-h-screen bg-[#0a0a0a] overflow-hidden">
-      {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#0a0a0a] via-[#0f0f0f] to-[#0a0a0a]" />
+    <section id="home" className="relative min-h-[100dvh] bg-[#050505] flex items-center pt-24 pb-16 lg:pt-0 lg:pb-0 overflow-hidden">
       
-      {/* Subtle grid pattern */}
-      <div className="absolute inset-0 opacity-[0.02]">
-        <div className="absolute inset-0" style={{
-          backgroundImage: `linear-gradient(rgba(212,168,83,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(212,168,83,0.3) 1px, transparent 1px)`,
-          backgroundSize: '60px 60px'
-        }} />
-      </div>
+      {/* 6. Subtle Grid Background */}
+      <div 
+        className="absolute inset-0 opacity-[0.03] pointer-events-none z-0" 
+        style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '40px 40px' }}
+      ></div>
+      <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-bl from-gold/10 to-transparent pointer-events-none z-0"></div>
 
-      <div className="relative z-10 min-h-screen flex items-center">
-        <div className="w-full section-padding py-32 lg:py-0">
-          <div className="max-w-7xl mx-auto">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              
-              {/* Left Content */}
-              <div className="order-2 lg:order-1">
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5 }}
-                  className="mb-6"
-                >
-                  <span className="text-[#d4a853] text-sm font-medium tracking-wider uppercase">
-                    1:1 coaching by champion maker
-                  </span>
-                </motion.div>
+      <div className="max-w-[1400px] mx-auto w-full px-6 lg:px-8 relative z-10 flex flex-col lg:flex-row items-center h-full">
+        
+        {/* Left Content */}
+        <div className="w-full lg:w-[55%] order-2 lg:order-1 pt-8 pb-32 lg:py-32 relative z-20">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+          >
+            {/* 3. NASM Certification Badge */}
+            <div className="flex items-center gap-3 mb-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 border border-white/10 bg-white/5 rounded-full">
+                <CheckCircle2 className="w-4 h-4 text-gold" />
+                <span className="text-white/90 text-[10px] font-bold tracking-[0.2em] uppercase">NASM Certified Trainer</span>
+              </div>
+              <div className="h-[1px] w-8 bg-white/20"></div>
+              <span className="text-gold text-[10px] font-bold tracking-[0.2em] uppercase">
+                {t("hero.subtitle")}
+              </span>
+            </div>
 
-                <motion.h1
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.1 }}
-                  className="heading-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl text-white mb-4"
-                >
-                  Transform your
-                  <br />
-                  <span className="text-[#d4a853]">body</span>
-                </motion.h1>
+            {/* 4. Dynamic Text in H1 */}
+            <h1 className="text-5xl sm:text-6xl lg:text-[80px] font-black text-white leading-[1.05] mb-6 font-display tracking-tight flex flex-col">
+              <span>{isRtl ? 'غيّر' : 'Transform your'}</span>
+              <div className="h-[60px] sm:h-[70px] lg:h-[90px] overflow-hidden relative">
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={wordIndex}
+                    initial={{ y: 40, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={{ y: -40, opacity: 0 }}
+                    transition={{ duration: 0.4, ease: "easeOut" }}
+                    className="absolute rtl:right-0 ltr:left-0 text-transparent bg-clip-text bg-gradient-to-r from-gold to-[#f3d489]"
+                  >
+                    {dynamicWords[wordIndex]}
+                  </motion.span>
+                </AnimatePresence>
+              </div>
+            </h1>
 
-                <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.2 }}
-                  className="text-gray-400 text-lg mb-2"
-                >
-                  Avoid all the
-                </motion.p>
+            <p className="text-white/70 text-lg lg:text-xl font-light leading-relaxed max-w-xl mb-10">
+              {t("hero.desc1")}
+            </p>
 
-                <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.25 }}
-                  className="text-gray-400 text-lg mb-8"
-                >
-                  pitfalls
-                </motion.p>
+            <div className="flex flex-wrap items-center gap-4 lg:gap-6">
+              {/* Primary CTA */}
+              <a
+                href="https://wa.me/201001230782"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative inline-flex items-center gap-4 px-8 py-4 bg-gold hover:bg-gold-light text-black rounded-full font-bold uppercase tracking-wider transition-colors shadow-lg shadow-gold/20"
+              >
+                <span>{t("hero.start_now")}</span>
+                <ArrowRight className={`w-5 h-5 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1`} />
+              </a>
 
-                <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.3 }}
-                  className="text-white text-xl font-medium mb-10"
-                >
-                  Respect the <span className="text-[#d4a853]">Journey</span> — Join the Respectors
-                  <br />
-                  And get in ultimate shape
-                </motion.p>
+              {/* 2. Secondary CTA */}
+              <a
+                href="#transformations"
+                className="group relative inline-flex items-center gap-4 px-8 py-4 border border-white/20 text-white rounded-full font-bold uppercase tracking-wider hover:bg-white/5 hover:border-white/40 transition-all"
+              >
+                <span>{isRtl ? 'قصص النجاح' : 'View Success'}</span>
+              </a>
+            </div>
 
-                {/* Stats - Updated */}
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.35 }}
-                  className="flex gap-8 mb-10"
-                >
-                  <div className="text-center">
-                    <div className="text-4xl lg:text-5xl font-black text-[#d4a853]">50+</div>
-                    <div className="text-gray-500 text-sm uppercase tracking-wider mt-1">Clients</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-4xl lg:text-5xl font-black text-[#d4a853]">5</div>
-                    <div className="text-gray-500 text-sm uppercase tracking-wider mt-1">Years Exp</div>
-                  </div>
-                </motion.div>
-
-                {/* Social Links */}
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.4 }}
-                  className="flex items-center gap-4 mb-8"
-                >
-                  <span className="text-gray-500 text-sm">Follow:</span>
-                  {socialLinks.map((social) => (
-                    <a
-                      key={social.label}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-10 h-10 rounded-sm border border-gray-700 flex items-center justify-center text-gray-400 hover:text-[#d4a853] hover:border-[#d4a853] transition-all"
-                    >
-                      <social.icon className="w-4 h-4" />
-                    </a>
-                  ))}
-                </motion.div>
-
-                {/* CTA */}
-                <motion.a
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.45 }}
-                  href="https://wa.me/201001230782"
+            {/* Social Links */}
+            <div className="flex items-center gap-4 mt-8">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-primary inline-block"
+                  className="w-10 h-10 rounded-full border border-white/10 bg-transparent flex items-center justify-center text-white/50 hover:border-gold hover:text-gold transition-colors"
                 >
-                  Start Now
-                </motion.a>
-              </div>
-
-              {/* Right Content - Hero Image */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.7, delay: 0.2 }}
-                className="order-1 lg:order-2 relative"
-              >
-                <div className="relative aspect-[3/4] w-64 sm:w-80 md:w-96 lg:w-[400px] mx-auto">
-  <img
-    src="/assets/images/coach-3.jpeg"
-    alt="Amr Salaheldien"
-    className="w-full h-full object-cover object-top rounded-sm"
-  />
-  <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent" />
-</div>
-
-
-                {/* Decorative elements */}
-                <div className="absolute -top-4 -right-4 w-24 h-24 border border-[#d4a853]/30 -z-10" />
-                <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-[#d4a853]/5 -z-10" />
-              </motion.div>
+                  <social.icon className="w-4 h-4" />
+                </a>
+              ))}
             </div>
-          </div>
+          </motion.div>
+        </div>
+
+        {/* Right Content: Clean Image Frame */}
+        <div className="w-full lg:w-[45%] order-1 lg:order-2 relative flex justify-center lg:justify-end mt-8 lg:mt-0">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1, delay: 0.2 }}
+            className="relative w-full max-w-[450px]"
+          >
+            <div className="aspect-[4/5] rounded-3xl overflow-hidden border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative bg-[#0a0a0a]">
+              <img
+                src="/assets/images/coach-3.jpeg"
+                alt="Coach Amr"
+                className="w-full h-full object-cover object-top"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/60 to-transparent"></div>
+            </div>
+          </motion.div>
+        </div>
+        
+      </div>
+
+      {/* 5. Scroll Indicator */}
+      <div className="hidden lg:flex absolute bottom-[100px] left-1/2 -translate-x-1/2 flex-col items-center gap-2 opacity-50 z-20">
+        <span className="text-[9px] uppercase tracking-[0.3em] text-white/60 font-bold rotate-90 mb-6">Scroll</span>
+        <div className="w-[1px] h-12 bg-white/20 relative overflow-hidden">
+          <motion.div 
+            className="absolute top-0 left-0 w-full h-1/2 bg-gold"
+            animate={{ top: ['-50%', '150%'] }}
+            transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
+          />
         </div>
       </div>
+
+      {/* Modern Stats Ribbon - Pinned to bottom */}
+      <div className="absolute bottom-0 left-0 w-full bg-[#0a0a0a] border-t border-white/5 py-4 z-30">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          
+          <div className="flex items-center justify-center md:justify-start gap-8 md:gap-12 w-full md:w-auto">
+            
+            {/* Stat 1 with 1. Avatars / Social Proof */}
+            <div className="flex items-center gap-4">
+              <div className="hidden sm:flex -space-x-3 rtl:space-x-reverse mr-2">
+                <img src="/assets/transformations/after2.jpeg" alt="Client" className="w-9 h-9 rounded-full border-2 border-[#0a0a0a] object-cover" />
+                <img src="/assets/transformations/After1.jpg" alt="Client" className="w-9 h-9 rounded-full border-2 border-[#0a0a0a] object-cover" />
+                <img src="/assets/transformations/after3.jpeg" alt="Client" className="w-9 h-9 rounded-full border-2 border-[#0a0a0a] object-cover" />
+                <div className="w-9 h-9 rounded-full border-2 border-[#0a0a0a] bg-gold flex items-center justify-center text-black text-[10px] font-black">+</div>
+              </div>
+              <div>
+                <span className="block text-2xl md:text-3xl font-black text-gold font-display leading-none">50+</span>
+                <span className="block text-white/50 text-[10px] md:text-[11px] font-bold uppercase tracking-widest mt-1">{t("hero.stat_clients").replace('\n', ' ')}</span>
+              </div>
+            </div>
+            
+            <div className="w-px h-8 bg-white/10"></div>
+            
+            {/* Stat 2 */}
+            <div className="flex items-center gap-4">
+              <div>
+                <span className="block text-2xl md:text-3xl font-black text-gold font-display leading-none">5</span>
+                <span className="block text-white/50 text-[10px] md:text-[11px] font-bold uppercase tracking-widest mt-1">{t("hero.stat_years").replace('\n', ' ')}</span>
+              </div>
+            </div>
+            
+          </div>
+          
+          <div className="text-white/20 text-[10px] font-bold uppercase tracking-[0.3em] hidden md:block">
+            Elite Fitness Coaching
+          </div>
+
+        </div>
+      </div>
+      
     </section>
   );
 };

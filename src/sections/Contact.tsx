@@ -1,10 +1,12 @@
 import { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Instagram, MessageCircle, Mail, Send, Facebook, Check } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 const Contact = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const isInView = useInView(sectionRef, { once: true, margin: '-100px' });
+  const { t, dir } = useLanguage();
   
   const [formData, setFormData] = useState({
     name: '',
@@ -32,10 +34,10 @@ const Contact = () => {
   };
 
   const contactInfo = [
-    { icon: Instagram, label: 'Instagram', value: '@amr.salaheldien', href: 'https://www.instagram.com/amr.salaheldien' },
-    { icon: MessageCircle, label: 'WhatsApp', value: '+20 100 123 0782', href: 'https://wa.me/201001230782' },
-    { icon: Facebook, label: 'Facebook', value: 'Amr Salaheldien', href: 'https://www.facebook.com/share/1CCm6XFd52/' },
-    { icon: Mail, label: 'Email', value: 'Amr.m.97@gmail.com', href: 'Amr.m.97@gmail.com' },
+    { icon: Instagram, label: t("contact.label.instagram"), value: '@amr.salaheldien', href: 'https://www.instagram.com/amr.salaheldien' },
+    { icon: MessageCircle, label: t("contact.label.whatsapp"), value: '+20 100 123 0782', href: 'https://wa.me/201001230782' },
+    { icon: Facebook, label: t("contact.label.facebook"), value: 'Amr Salaheldien', href: 'https://www.facebook.com/share/1CCm6XFd52/' },
+    { icon: Mail, label: t("contact.label.email"), value: 'Amr.m.97@gmail.com', href: 'Amr.m.97@gmail.com' },
   ];
 
   return (
@@ -55,19 +57,18 @@ const Contact = () => {
               transition={{ duration: 0.6 }}
             >
               <h2 className="heading-section text-3xl sm:text-4xl lg:text-5xl text-white mb-4">
-                LET'S BUILD YOUR <span className="text-gold">PLAN</span>.
+                {t("contact.title1")} <span className="text-gold">{t("contact.title2")}</span>.
               </h2>
               
               <p className="text-text-secondary text-base lg:text-lg mb-8 leading-relaxed">
-                Tell me your goals, your schedule, and what's held you back. 
-                I'll reply within 24 hours with a personalized roadmap.
+                {t("contact.subtitle")}
               </p>
 
               {/* Contact Links */}
               <div className="space-y-4 mb-8">
                 {contactInfo.map((item, index) => (
                   <motion.a
-                    key={item.label}
+                    key={index}
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -90,7 +91,7 @@ const Contact = () => {
               {/* Response time badge */}
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-500/10 border border-green-500/30 rounded-full">
                 <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                <span className="text-green-400 text-sm font-medium">Average response time: 2 hours</span>
+                <span className="text-green-400 text-sm font-medium">{t("contact.response_time")}</span>
               </div>
             </motion.div>
 
@@ -106,14 +107,14 @@ const Contact = () => {
                   <div className="w-16 h-16 rounded-full bg-green-500/20 flex items-center justify-center mb-4">
                     <Check className="w-8 h-8 text-green-500" />
                   </div>
-                  <h3 className="text-2xl font-bold text-white mb-2">Message Sent!</h3>
-                  <p className="text-text-secondary">I'll get back to you within 24 hours.</p>
+                  <h3 className="text-2xl font-bold text-white mb-2">{t("contact.sent.title")}</h3>
+                  <p className="text-text-secondary">{t("contact.sent.desc")}</p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div>
                     <label htmlFor="name" className="block text-sm text-text-secondary mb-2">
-                      Your Name
+                      {t("contact.form.name")}
                     </label>
                     <input
                       type="text"
@@ -123,13 +124,13 @@ const Contact = () => {
                       onChange={handleChange}
                       required
                       className="w-full px-4 py-3 bg-dark-primary border border-white/10 rounded-xl text-white placeholder-text-secondary/50 focus:border-gold focus:outline-none transition-colors"
-                      placeholder="John Doe"
+                      placeholder={t("contact.form.name_ph")}
                     />
                   </div>
 
                   <div>
                     <label htmlFor="email" className="block text-sm text-text-secondary mb-2">
-                      Email Address
+                      {t("contact.form.email")}
                     </label>
                     <input
                       type="email"
@@ -139,13 +140,13 @@ const Contact = () => {
                       onChange={handleChange}
                       required
                       className="w-full px-4 py-3 bg-dark-primary border border-white/10 rounded-xl text-white placeholder-text-secondary/50 focus:border-gold focus:outline-none transition-colors"
-                      placeholder="john@example.com"
+                      placeholder={t("contact.form.email_ph")}
                     />
                   </div>
 
                   <div>
                     <label htmlFor="goal" className="block text-sm text-text-secondary mb-2">
-                      Primary Goal
+                      {t("contact.form.goal")}
                     </label>
                     <select
                       id="goal"
@@ -155,17 +156,17 @@ const Contact = () => {
                       required
                       className="w-full px-4 py-3 bg-dark-primary border border-white/10 rounded-xl text-white focus:border-gold focus:outline-none transition-colors appearance-none cursor-pointer"
                     >
-                      <option value="" className="bg-dark-primary">Select your goal</option>
-                      <option value="fat-loss" className="bg-dark-primary">Fat Loss</option>
-                      <option value="muscle-gain" className="bg-dark-primary">Muscle Gain</option>
-                      <option value="competition" className="bg-dark-primary">Competition Prep</option>
-                      <option value="general" className="bg-dark-primary">General Fitness</option>
+                      <option value="" className="bg-dark-primary">{t("contact.form.goal_ph")}</option>
+                      <option value="fat-loss" className="bg-dark-primary">{t("contact.form.goal.fat_loss")}</option>
+                      <option value="muscle-gain" className="bg-dark-primary">{t("contact.form.goal.muscle")}</option>
+                      <option value="competition" className="bg-dark-primary">{t("contact.form.goal.comp")}</option>
+                      <option value="general" className="bg-dark-primary">{t("contact.form.goal.general")}</option>
                     </select>
                   </div>
 
                   <div>
                     <label htmlFor="message" className="block text-sm text-text-secondary mb-2">
-                      Your Message
+                      {t("contact.form.message")}
                     </label>
                     <textarea
                       id="message"
@@ -174,7 +175,7 @@ const Contact = () => {
                       onChange={handleChange}
                       rows={4}
                       className="w-full px-4 py-3 bg-dark-primary border border-white/10 rounded-xl text-white placeholder-text-secondary/50 focus:border-gold focus:outline-none transition-colors resize-none"
-                      placeholder="Tell me about your goals, current routine, and what's holding you back..."
+                      placeholder={t("contact.form.message_ph")}
                     />
                   </div>
 
@@ -182,8 +183,8 @@ const Contact = () => {
                     type="submit"
                     className="w-full btn-primary flex items-center justify-center gap-2"
                   >
-                    <Send className="w-4 h-4" />
-                    Request My Plan
+                    <Send className={`w-4 h-4 ${dir === 'rtl' ? 'rotate-180' : ''}`} />
+                    {t("contact.form.submit")}
                   </button>
                 </form>
               )}
@@ -192,66 +193,6 @@ const Contact = () => {
         </div>
       </div>
 
-      {/* Footer */}
-      <footer className="mt-20 pt-8 border-t border-white/5">
-        <div className="section-padding">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="text-center md:text-left">
-              <p className="text-white font-bold text-lg">
-                AMR <span className="text-gold">SALAHELDIEN</span>
-              </p>
-              <p className="text-text-secondary text-sm">Transform your body. Keep your lifestyle.</p>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <a
-                href="https://www.instagram.com/amr.salaheldien"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-gold hover:border-gold transition-all"
-                aria-label="Instagram"
-              >
-                <Instagram className="w-4 h-4" />
-              </a>
-              <a
-                href="https://www.tiktok.com/@amr_salaheldien"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-gold hover:border-gold transition-all"
-                aria-label="TikTok"
-              >
-                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
-                </svg>
-              </a>
-              <a
-                href="https://wa.me/201001230782"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-gold hover:border-gold transition-all"
-                aria-label="WhatsApp"
-              >
-                <MessageCircle className="w-4 h-4" />
-              </a>
-              <a
-                href="https://www.facebook.com/share/1CCm6XFd52/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-gold hover:border-gold transition-all"
-                aria-label="Facebook"
-              >
-                <Facebook className="w-4 h-4" />
-              </a>
-
-              
-            </div>
-
-            <p className="text-text-secondary text-sm">
-              © {new Date().getFullYear()} Amr Salaheldien. All rights reserved.
-            </p>
-          </div>
-        </div>
-      </footer>
     </section>
   );
 };
