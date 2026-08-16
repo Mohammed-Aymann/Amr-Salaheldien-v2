@@ -1,0 +1,362 @@
+[
+  {
+    "id": "ex006",
+    "name_en": "Push-Ups",
+    "name_ar": "ضغط بالجسم",
+    "category": "chest",
+    "equipment": "bodyweight",
+    "target_muscle": "Chest",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex006.mp4"
+  },
+  {
+    "id": "ex007",
+    "name_en": "Machine Chest Press",
+    "name_ar": "جهاز ضغط الصدر",
+    "category": "chest",
+    "equipment": "machine",
+    "target_muscle": "Mid Chest",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex007.mp4"
+  },
+  {
+    "id": "ex008",
+    "name_en": "Pec Deck Machine",
+    "name_ar": "جهاز فراشة الصدر",
+    "category": "chest",
+    "equipment": "machine",
+    "target_muscle": "Chest",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex008.mp4"
+  },
+  {
+    "id": "ex010",
+    "name_en": "Dips (Chest Focus)",
+    "name_ar": "متوازي تركيز صدر",
+    "category": "chest",
+    "equipment": "bodyweight",
+    "target_muscle": "Lower Chest",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex010.mp4"
+  },
+  {
+    "id": "ex018",
+    "name_en": "Face Pull",
+    "name_ar": "سحب للوجه",
+    "category": "back",
+    "equipment": "cable",
+    "target_muscle": "Rear Delts/Upper Back",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex018.mp4"
+  },
+  {
+    "id": "ex019",
+    "name_en": "Hyperextensions",
+    "name_ar": "تمرين الظهر السفلي",
+    "category": "back",
+    "equipment": "bodyweight",
+    "target_muscle": "Lower Back",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex019.mp4"
+  },
+  {
+    "id": "ex028",
+    "name_en": "Machine Shoulder Press",
+    "name_ar": "جهاز ضغط الكتف",
+    "category": "shoulders",
+    "equipment": "machine",
+    "target_muscle": "Front Delts",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex028.mp4"
+  },
+  {
+    "id": "ex031",
+    "name_en": "Barbell Bicep Curl",
+    "name_ar": "بايسبس بار",
+    "category": "arms",
+    "equipment": "barbell",
+    "target_muscle": "Biceps",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex031.mp4"
+  },
+  {
+    "id": "ex034",
+    "name_en": "Skull Crushers",
+    "name_ar": "سكل كراشر",
+    "category": "arms",
+    "equipment": "barbell",
+    "target_muscle": "Triceps",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex034.mp4"
+  },
+  {
+    "id": "ex035",
+    "name_en": "Dips (Triceps Focus)",
+    "name_ar": "متوازي تركيز ترايسبس",
+    "category": "arms",
+    "equipment": "bodyweight",
+    "target_muscle": "Triceps",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex035.mp4"
+  },
+  {
+    "id": "ex039",
+    "name_en": "Cable Bicep Curl",
+    "name_ar": "بايسبس كابل",
+    "category": "arms",
+    "equipment": "cable",
+    "target_muscle": "Biceps",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex039.mp4"
+  },
+  {
+    "id": "ex047",
+    "name_en": "Walking Lunges",
+    "name_ar": "لنجز متحرك",
+    "category": "legs",
+    "equipment": "dumbbell",
+    "target_muscle": "Quads/Glutes",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex047.mp4"
+  },
+  {
+    "id": "ex049",
+    "name_en": "Bulgarian Split Squat",
+    "name_ar": "سكوات بلغاري",
+    "category": "legs",
+    "equipment": "dumbbell",
+    "target_muscle": "Quads/Glutes",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex049.mp4"
+  },
+  {
+    "id": "ex054",
+    "name_en": "Dips (Chest Focus)",
+    "name_ar": "متوازي تركيز صدر",
+    "category": "chest",
+    "equipment": "bodyweight",
+    "target_muscle": "Lower Chest",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex054.mp4"
+  },
+  {
+    "id": "ex055",
+    "name_en": "Pec Deck Machine",
+    "name_ar": "جهاز فراشة الصدر",
+    "category": "chest",
+    "equipment": "machine",
+    "target_muscle": "Mid Chest",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex055.mp4"
+  },
+  {
+    "id": "ex059",
+    "name_en": "Smith Machine Bench Press",
+    "name_ar": "بنش برس سميث",
+    "category": "chest",
+    "equipment": "machine",
+    "target_muscle": "Mid Chest",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex059.mp4"
+  },
+  {
+    "id": "ex063",
+    "name_en": "Face Pull",
+    "name_ar": "سحب للوجه",
+    "category": "back",
+    "equipment": "cable",
+    "target_muscle": "Rear Delts/Upper Back",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex063.mp4"
+  },
+  {
+    "id": "ex064",
+    "name_en": "Hyperextensions",
+    "name_ar": "تمرين الظهر السفلي",
+    "category": "back",
+    "equipment": "bodyweight",
+    "target_muscle": "Lower Back",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex064.mp4"
+  },
+  {
+    "id": "ex066",
+    "name_en": "Wide-Grip Pull-Up",
+    "name_ar": "عقلة قبضة واسعة",
+    "category": "back",
+    "equipment": "bodyweight",
+    "target_muscle": "Lats",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex066.mp4"
+  },
+  {
+    "id": "ex067",
+    "name_en": "Machine Row",
+    "name_ar": "تجديف جهاز",
+    "category": "back",
+    "equipment": "machine",
+    "target_muscle": "Mid Back",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex067.mp4"
+  },
+  {
+    "id": "ex073",
+    "name_en": "Reverse Pec Deck",
+    "name_ar": "جهاز فراشة عكسي",
+    "category": "shoulders",
+    "equipment": "machine",
+    "target_muscle": "Rear Delts",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex073.mp4"
+  },
+  {
+    "id": "ex076",
+    "name_en": "Machine Lateral Raise",
+    "name_ar": "جهاز رفرفة جانبية",
+    "category": "shoulders",
+    "equipment": "machine",
+    "target_muscle": "Side Delts",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex076.mp4"
+  },
+  {
+    "id": "ex081",
+    "name_en": "Incline Dumbbell Curl",
+    "name_ar": "بايسبس دمبل مائل",
+    "category": "arms",
+    "equipment": "dumbbell",
+    "target_muscle": "Biceps",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex081.mp4"
+  },
+  {
+    "id": "ex083",
+    "name_en": "Cable Triceps Kickback",
+    "name_ar": "ترايسبس كيك باك كابل",
+    "category": "arms",
+    "equipment": "cable",
+    "target_muscle": "Triceps",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex083.mp4"
+  },
+  {
+    "id": "ex084",
+    "name_en": "JM Press",
+    "name_ar": "جي إم برس",
+    "category": "arms",
+    "equipment": "barbell",
+    "target_muscle": "Triceps",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex084.mp4"
+  },
+  {
+    "id": "ex087",
+    "name_en": "Rope Triceps Pushdown",
+    "name_ar": "دفع ترايسبس بالحبل",
+    "category": "arms",
+    "equipment": "cable",
+    "target_muscle": "Triceps",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex087.mp4"
+  },
+  {
+    "id": "ex092",
+    "name_en": "Bulgarian Split Squat",
+    "name_ar": "سكوات بلغاري",
+    "category": "legs",
+    "equipment": "dumbbell",
+    "target_muscle": "Quads/Glutes",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex092.mp4"
+  },
+  {
+    "id": "ex093",
+    "name_en": "Romanian Deadlift (Dumbbell)",
+    "name_ar": "رومانيان ديدلفت دمبل",
+    "category": "legs",
+    "equipment": "dumbbell",
+    "target_muscle": "Hamstrings",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex093.mp4"
+  },
+  {
+    "id": "ex094",
+    "name_en": "Romanian Deadlift (Barbell)",
+    "name_ar": "رومانيان ديدلفت بار",
+    "category": "legs",
+    "equipment": "barbell",
+    "target_muscle": "Hamstrings",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex094.mp4"
+  },
+  {
+    "id": "ex101",
+    "name_en": "Cable Woodchopper",
+    "name_ar": "وودتشوبر كابل",
+    "category": "core",
+    "equipment": "cable",
+    "target_muscle": "Obliques",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex101.mp4"
+  },
+  {
+    "id": "ex103",
+    "name_en": "Ab Wheel Rollout",
+    "name_ar": "عجلة البطن",
+    "category": "core",
+    "equipment": "bodyweight",
+    "target_muscle": "Core",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex103.mp4"
+  },
+  {
+    "id": "ex104",
+    "name_en": "Cable Crunch",
+    "name_ar": "كرنش كابل",
+    "category": "core",
+    "equipment": "cable",
+    "target_muscle": "Upper Abs",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex104.mp4"
+  },
+  {
+    "id": "ex109",
+    "name_en": "Machine Crunch",
+    "name_ar": "جهاز كرنش",
+    "category": "core",
+    "equipment": "machine",
+    "target_muscle": "Upper Abs",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex109.mp4"
+  },
+  {
+    "id": "ex112",
+    "name_en": "Weighted Sit-Up",
+    "name_ar": "سيت أب بوزن",
+    "category": "core",
+    "equipment": "dumbbell",
+    "target_muscle": "Abs",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex112.mp4"
+  },
+  {
+    "id": "ex113",
+    "name_en": "Mountain Climbers",
+    "name_ar": "مونتن كلايمبرز",
+    "category": "core",
+    "equipment": "bodyweight",
+    "target_muscle": "Core",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex113.mp4"
+  },
+  {
+    "id": "ex114",
+    "name_en": "V-Ups",
+    "name_ar": "في أب",
+    "category": "core",
+    "equipment": "bodyweight",
+    "target_muscle": "Abs",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex114.mp4"
+  },
+  {
+    "id": "ex115",
+    "name_en": "Cable Rotation",
+    "name_ar": "دوران كابل",
+    "category": "core",
+    "equipment": "cable",
+    "target_muscle": "Obliques",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex115.mp4"
+  },
+  {
+    "id": "ex117",
+    "name_en": "Hollow Body Hold",
+    "name_ar": "هولو بودي هولد",
+    "category": "core",
+    "equipment": "bodyweight",
+    "target_muscle": "Core",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex117.mp4"
+  },
+  {
+    "id": "ex118",
+    "name_en": "Landmine Twist",
+    "name_ar": "لاندماين تويست",
+    "category": "core",
+    "equipment": "barbell",
+    "target_muscle": "Obliques",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex118.mp4"
+  },
+  {
+    "id": "ex120",
+    "name_en": "Stability Ball Rollout",
+    "name_ar": "رول أوت بالكرة",
+    "category": "core",
+    "equipment": "bodyweight",
+    "target_muscle": "Core",
+    "video": "https://jniyotzsmyzwvuyigqch.supabase.co/storage/v1/object/public/exercises/ex120.mp4"
+  }
+]
